@@ -1,32 +1,26 @@
 import time
 
 import pyperclip
-from argostranslate import translate
+
+# どちらかを選ぶ
+from nllb_translator import NLLBTranslator
 
 
 def main():
+    translator = NLLBTranslator()
     last = ""
+
     print("Clipboard translator running...")
 
     while True:
-        try:
-            text = pyperclip.paste()
+        text = pyperclip.paste()
 
-            # 変化検知 & 空文字防止
-            if text and text != last:
-                # 翻訳
-                result = translate.translate(text, "en", "ja")
+        if text and text != last:
+            result = translator.translate(text)
+            print("Translated:\n", result)
+            last = result
 
-                # クリップボードへ書き戻し
-                pyperclip.copy(result)
-
-                print("Translated:\n", result)
-                last = result
-
-        except Exception as e:
-            print("Error:", e)
-
-        time.sleep(0.2)  # デバウンス
+        time.sleep(0.2)
 
 
 if __name__ == "__main__":
