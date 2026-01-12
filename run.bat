@@ -1,3 +1,3 @@
 @echo off
 call venv\Scripts\activate
-python src\picmaker.py
+python src\translate.py
