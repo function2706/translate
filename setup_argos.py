@@ -10,10 +10,9 @@ if not en_ja:
     exit(1)
 
 model = en_ja[0]
-print(f"Downloading model: {model}")
+print(f"Downloading/Installing {model} model...")
 
 path = model.download()
-print("Installing model...")
 package.install_from_path(path)
 
 print("Model installation complete.")

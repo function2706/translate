@@ -1,13 +1,15 @@
 import time
 
 import pyperclip
+from argostranslate import translate
 
-# どちらかを選ぶ
 from nllb_translator import NLLBTranslator
+
+mode = "nllb"
 
 
 def main():
-    translator = NLLBTranslator()
+    translator = NLLBTranslator() if mode == "nllb" else None
     last = ""
 
     print("Clipboard translator running...")
@@ -16,9 +18,13 @@ def main():
         text = pyperclip.paste()
 
         if text and text != last:
-            result = translator.translate(text)
+            if not translator:
+                result = translate.translate(text, "en", "ja")
+            else:
+                result = translator.translate(text)
+
             print("Translated:\n", result)
-            last = result
+            last = text
 
         time.sleep(0.2)
 
